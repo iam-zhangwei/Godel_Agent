@@ -42,6 +42,7 @@ def create_client(api_key=None):
         base_url=BASE_URL,
         api_key=api_key or _env("LLM_API_KEY", "not-needed"),
         timeout=TIMEOUT,
+        max_retries=int(_env("LLM_MAX_RETRIES", "1")),   # new
     )
 
 
